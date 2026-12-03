@@ -9,7 +9,7 @@
  "audio": {
   "file": "DATA/SND.BIN",
   "format": "s16le",
-  "rate": 22050,
+  "rate": 24000,
   "channels": 1,
   "index": {
    "file": "DATA/SNDH.BIN",

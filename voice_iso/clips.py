@@ -15,9 +15,10 @@ def trimmed(a: np.ndarray) -> np.ndarray:
     return a[:nz[-1] + 1] if len(nz) else a
 
 
-def resampled(a: np.ndarray, rate: int, to: int) -> np.ndarray:
-    """A segment stored at another rate than its disc's, brought to the disc's (by its spectrum, so nothing aliases)."""
-    n = round(len(a) * to / rate)
+def retimed(a: np.ndarray, num: int, den: int) -> np.ndarray:
+    """A segment num/den as long, by its spectrum (so nothing aliases): at the same rate it plays den/num as fast,
+    and a segment at rate den comes out at rate num."""
+    n = round(len(a) * num / den)
     x = np.fft.irfft(np.fft.rfft(a.astype(float))[:n // 2 + 1], n) * n / len(a)
     return np.clip(np.rint(x), -32768, 32767).astype(np.int16)
 
@@ -73,11 +74,14 @@ def gap_cuts(a: np.ndarray, weights: list[int], rate: int = RATE) -> list[int] |
     return cuts
 
 
-def part(a: np.ndarray, which: int, weights: list[int], rate: int = RATE, gaps: bool = False) -> np.ndarray:
+def part(a: np.ndarray, which: int, weights: list[int], rate: int = RATE, gaps: bool = False,
+         at: list[float] | None = None) -> np.ndarray:
     """One of a segment's pieces (two lines of one clip, or with gaps the stretch of a longer line that a shorter
     one says), cut at the pauses, without the silence the cuts leave beside it (the host stops a line's voice when
-    the next line opens, so each line needs its own piece)."""
-    cuts = (gap_cuts(a, weights, rate) if gaps else None) or pause_cuts(a, weights, rate)
+    the next line opens, so each line needs its own piece). at gives the cuts in seconds where the text lengths
+    would pick the wrong pause."""
+    cuts = ([round(t * rate) for t in at] if at else None) or (gap_cuts(a, weights, rate) if gaps else None) \
+        or pause_cuts(a, weights, rate)
     spans = speech(a, rate)
     k0 = cuts[which - 1] if which > 0 else 0
     k1 = cuts[which] if which < len(cuts) else len(a)
@@ -134,5 +138,5 @@ def line_sound(clips: list[dict], segment, rate: int = RATE) -> np.ndarray:
     out = []
     for c in clips:
         a = trimmed(segment(c['clip']))
-        out.append(part(a, c['part'], c['weights'], rate, c.get('cut') == 'gaps') if 'part' in c else a)
+        out.append(part(a, c['part'], c['weights'], rate, c.get('cut') == 'gaps', c.get('at')) if 'part' in c else a)
     return np.concatenate(out)

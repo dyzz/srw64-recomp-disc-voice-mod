@@ -10,7 +10,7 @@
  "audio": {
   "file": "STRM.BIN",
   "format": "s16le",
-  "rate": 22050,
+  "rate": 24000,
   "channels": 1,
   "index": {
    "file": "SLPS_251.04",
@@ -1595,7 +1595,7 @@
   "10316": {"clips":[{"clip":9833,"sha1":"a92290a35b8c0fd4"}],"grade":"A"},
   "10317": {"clips":[{"clip":9807,"sha1":"3ce0f08799647720"}],"grade":"A"},
   "10319": {"clips":[{"clip":9834,"sha1":"bc63e8f468f8577e"}],"grade":"A"},
-  "10389": {"clips":[{"clip":9200,"sha1":"5db8f5488112982a","part":0,"weights":[6,15],"cut":"gaps"}],"grade":"A","replaceable":true},
+  "10389": {"clips":[{"clip":9200,"sha1":"5db8f5488112982a","part":0,"weights":[6,15],"cut":"gaps","at":[1.827]}],"grade":"A","replaceable":true},
   "10391": {"clips":[{"clip":9155,"sha1":"9143919acb6fb6ff"}],"grade":"A"},
   "10392": {"clips":[{"clip":9156,"sha1":"ca42ac7417c174b6"}],"grade":"A"},
   "10393": {"clips":[{"clip":9189,"sha1":"a319a16c650ed0af"}],"grade":"A"},
@@ -1630,7 +1630,7 @@
   "10422": {"clips":[{"clip":9481,"sha1":"9beb76703194611a"}],"grade":"A"},
   "10423": {"clips":[{"clip":9484,"sha1":"f76cd1ceea37e7c1"}],"grade":"A"},
   "10424": {"clips":[{"clip":9487,"sha1":"834f0c7adeac2823"}],"grade":"A"},
-  "10425": {"clips":[{"clip":9200,"sha1":"5db8f5488112982a","part":0,"weights":[6,15],"cut":"gaps"}],"grade":"A","replaceable":true},
+  "10425": {"clips":[{"clip":9200,"sha1":"5db8f5488112982a","part":0,"weights":[6,15],"cut":"gaps","at":[1.827]}],"grade":"A","replaceable":true},
   "10427": {"clips":[{"clip":9155,"sha1":"9143919acb6fb6ff"}],"grade":"A"},
   "10428": {"clips":[{"clip":9156,"sha1":"ca42ac7417c174b6"}],"grade":"A"},
   "10429": {"clips":[{"clip":9189,"sha1":"a319a16c650ed0af"}],"grade":"A"},

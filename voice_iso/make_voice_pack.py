@@ -42,7 +42,7 @@ import psx  # noqa: E402
 SECTOR = 2048
 SCHEMA = "srw64.mod.v1"
 MOD_ID = "srw64.battle-voices-disc"
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 GAME = ">=0.5.2"
 PSP_TOOLS = ROOT / "psp" / "bin"
 
@@ -183,7 +183,8 @@ class Source:
                 img.decrypt(name, kind)
         self.img, self.map, self.path = img, vmap, path
         self.format, self.audio, self.rate = a["format"], a["file"], a["rate"]
-        self.stored_rates = {int(k): v for k, v in a.get("stored_rates", {}).items()}   # clips kept at another rate than the rest
+        retimed = a.get("retimed", {})   # Z's original: clips its reprint shortened, to be shortened the same way
+        self.retimed, self.ratio = set(retimed.get("clips", [])), retimed.get("ratio")
         if "groups" not in idx and "streams" not in idx and "people" not in idx and "owners" not in idx and self.format not in ("at3p", "spu", "dsp", "adx"):
             self.index = np.frombuffer(img.read(idx["file"], idx["offset"], idx["entries"] * 4), dtype="<u4").astype(np.int64)
         if self.format == "s16le":
@@ -255,8 +256,19 @@ class Source:
         return b"".join(self._xa_sectors(n))
 
     def segment(self, n: int) -> np.ndarray:
+        """Segment n decoded and brought to the map's rate (and, on Z's original, to the reprint's speed)."""
         a = self.decoded(n)
-        return clips.resampled(a, self.stored_rates[n], self.rate) if n in self.stored_rates else a
+        if n in self.retimed:
+            a = clips.retimed(a, *self.ratio)
+        rate = self.clip_rate(n)
+        return a if rate == self.rate else clips.retimed(a, self.rate, rate)
+
+    def clip_rate(self, n: int) -> int:
+        """The rate a segment's own header gives (GC: one of the clips the map uses is at 44100, the rest at 24000),
+        else the map's. ATRAC3plus clips need none: ffmpeg decodes them to the map's rate."""
+        if self.format in ("dsp", "adx"):   # both headers hold the rate as a big-endian u32 at 8
+            return struct.unpack(">I", self.img.read(self.audio, int(self.offsets[n]) + 8, 4))[0]
+        return self.rate
 
     def decoded(self, n: int) -> np.ndarray:
         if self.format == "s16le":

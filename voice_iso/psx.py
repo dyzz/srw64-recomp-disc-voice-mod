@@ -193,7 +193,9 @@ class GroupTable:
 class StreamTable:
     """新's voices: speaker p = v >> 8 says line n = (v - 1) & 127 from one stream, a channel of one of the 16-channel
     XA files: byte p of the stream table is file << 4 | channel; the file's channel has a u16 position table (in its
-    channel's sectors, through a pointer table of 8 x 16 RAM addresses), line n running from position n to n + 1."""
+    channel's sectors, through a pointer table of 8 x 16 RAM addresses), line n running from position n to n + 1.
+    A channel's audio ends where its table does (the rest is padding), but the battle script also names voices
+    past the end, which the disc never recorded (ドモン's past 56, ゲティ's whose byte is 0): those are None."""
 
     def __init__(self, exe: bytes, streams: int, pointers: int, load: int = 0x8002F800):
         self.exe, self.load = exe, load
@@ -204,11 +206,17 @@ class StreamTable:
         """(file number, [file-relative sectors]) of voice v, or None."""
         p, n = v >> 8, (v - 1) & 127
         f, c = self.S[p] >> 4, self.S[p] & 15
-        at = self.P[f * 16 + c] - self.load + 2 * n
-        if not 0 <= at < len(self.exe) - 4:
+        table = self.P[f * 16 + c] - self.load
+        if not 0 <= table < len(self.exe) - 4:
             return None
-        a, b = struct.unpack_from('<2H', self.exe, at)
-        return (f, [k * 16 + c for k in range(a, b)]) if 0 < b - a < 2000 else None
+        positions = [struct.unpack_from('<H', self.exe, table)[0]]
+        while len(positions) <= n + 1:   # the table runs while its positions rise; the next table starts again low
+            x = struct.unpack_from('<H', self.exe, table + 2 * len(positions))[0]
+            if x <= positions[-1]:
+                return None
+            positions.append(x)
+        a, b = positions[n], positions[n + 1]
+        return (f, [k * 16 + c for k in range(a, b)]) if b - a < 2000 else None
 
 
 def lz_decompress(b: bytes) -> bytes:

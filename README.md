@@ -28,7 +28,7 @@ This repository holds only the generator and the voice maps (which segment of wh
 | Super Robot Taisen MX | SLPS-25345 | PS2 | .iso | 2,097 |
 | Super Robot Taisen Alpha Gaiden (Rev 1) | SLPS-03148 | PS1 | .bin/.cue, .chd | 1,899 |
 | Super Robot Taisen Z | SLPS-25887, SLPS-73270 (The Best) | PS2 | .iso | 1,742 |
-| Shin Super Robot Taisen | SLPS-00550 | PS1 | .bin/.cue, .chd | 1,514 |
+| Shin Super Robot Taisen | SLPS-00550 | PS1 | .bin/.cue, .chd | 1,466 |
 | 4th Super Robot Taisen S (Rev 1) | SLPS-00196 | PS1 | .bin/.cue, .chd | 896 |
 | 2nd Super Robot Taisen Z Saisei-hen | ULJS-00460 | PSP | .iso (plus ffmpeg and the decryption tools) | 754 |
 | 2nd Super Robot Taisen Z Hakai-hen | ULJS-00379 | PSP | .iso (plus ffmpeg and the decryption tools) | 726 |
@@ -37,14 +37,15 @@ This repository holds only the generator and the voice maps (which segment of wh
 - The discs overlap a lot: all seventeen together make about 8,640 lines. Any one disc works on its own.
 - PS1 voices are in XA sectors, so a PS1 image must keep 2352-byte sectors (.bin/.cue, .img, a raw .iso or .chd). A 2048-byte .iso has no voices; the tool says so.
 - Dolphin's .rvz (GameCube, and Wii, whose game partition RVZ keeps decrypted) is read directly (zstandard, in `requirements.txt`). A .chd needs MAME's `chdman` on the PATH. The two PSP discs' ATRAC3plus voices need `ffmpeg`.
-- Z's original release and its PlayStation 2 the Best reprint each have a map. About 960 clips are stored at 24000 Hz on the original and play 8% slow there; the Best fixed them, and the tool brings the original's to the right speed.
+- Z's original release and its PlayStation 2 the Best reprint each have a map. About 1,080 clips play 8% slow on the original; the Best shortened them to 92% of their length, and the tool shortens the original's the same way, so only the original disc is needed.
+- On Shin, many characters' recordings are a few voice numbers off from the battle script, so the original game plays some lines with another line's voice. The map uses the segment where each line is actually spoken.
 - An image must be the release the map was made from. Every segment is checked against its checksum, and lines that differ are skipped.
 
 The original characters (Ark, Selain, Brad, Manami and the others) are on none of these discs. They have a separate AI voice package on [MARCHWIND 64's MOD page](https://srw64.dreamquest.club/en/mods/), which works together with the package built here.
 
 ## Coverage
 
-SRW64 has 11,359 battle lines that can appear in play. All seventeen discs together voice **8,649 of them (76%)**. Adding the original characters' AI voice package (843 lines) brings it to **9,492 (84%)**.
+SRW64 has 11,359 battle lines that can appear in play. All seventeen discs together voice **8,644 of them (76%)**. Adding the original characters' AI voice package (843 lines) brings it to **9,487 (84%)**.
 
 By series, with all seventeen discs (the 846 lines of the original characters are left out; the AI package covers 843 of them):
 
@@ -56,16 +57,16 @@ By series, with all seventeen discs (the 846 lines of the original characters ar
 | Mobile Suit Gundam ZZ | 932 | 612 | 66% |
 | Aura Battler Dunbine | 776 | 682 | 88% |
 | UFO Robot Grendizer | 667 | 465 | 70% |
-| Mazinger Z | 609 | 521 | 86% |
+| Mazinger Z | 609 | 520 | 85% |
 | Char's Counterattack | 607 | 589 | 97% |
-| Blue Comet SPT Layzner | 599 | 536 | 89% |
-| Dancouga: Super Beast Machine God | 543 | 516 | 95% |
+| Blue Comet SPT Layzner | 599 | 534 | 89% |
+| Dancouga: Super Beast Machine God | 543 | 515 | 95% |
 | Great Mazinger | 501 | 371 | 74% |
 | Six God Combination God Mars | 325 | 179 | 55% |
 | Getter Robo G | 256 | 181 | 71% |
 | Generic soldiers and others | 251 | 189 | 75% |
 | Super Electromagnetic Robot Combattler V | 227 | 222 | 98% |
-| Getter Robo | 212 | 206 | 97% |
+| Getter Robo | 212 | 205 | 97% |
 | Giant Robo | 203 | 80 | 39% |
 | Invincible Super Man Zambot 3 | 130 | 118 | 91% |
 | Mobile Suit Gundam F91 | 100 | 87 | 87% |
@@ -91,17 +92,17 @@ To get the most lines from the fewest discs, look for them in this order:
 | 4 | Alpha | 512 | 7,165 |
 | 5 | Z | 298 | 7,463 |
 | 6 | F | 275 | 7,738 |
-| 7 | Shin | 230 | 7,968 |
-| 8 | Alpha Gaiden | 185 | 8,153 |
-| 9 | 2nd Z Saisei-hen | 169 | 8,322 |
-| 10 | 3rd Alpha | 86 | 8,408 |
-| 11 | 2nd Z Hakai-hen | 79 | 8,487 |
-| 12 | MX | 64 | 8,551 |
-| 13 | Complete Box | 35 | 8,586 |
-| 14 | F Kanketsu-hen | 33 | 8,619 |
-| 15 | 2nd Alpha | 19 | 8,638 |
-| 16 | 4th S | 8 | 8,646 |
-| 17 | NEO | 3 | 8,649 |
+| 7 | Shin | 225 | 7,963 |
+| 8 | Alpha Gaiden | 185 | 8,148 |
+| 9 | 2nd Z Saisei-hen | 169 | 8,317 |
+| 10 | 3rd Alpha | 86 | 8,403 |
+| 11 | 2nd Z Hakai-hen | 79 | 8,482 |
+| 12 | MX | 64 | 8,546 |
+| 13 | Complete Box | 35 | 8,581 |
+| 14 | F Kanketsu-hen | 33 | 8,614 |
+| 15 | 2nd Alpha | 19 | 8,633 |
+| 16 | 4th S | 8 | 8,641 |
+| 17 | NEO | 3 | 8,644 |
 
 The first four already give about 83% of the total. The later ones mostly fill in a few characters: GC brings Layzner and Dancouga, Z brings Grendizer, Alpha Gaiden brings Wing, F brings Wing and Dunbine, 2nd Z Hakai-hen and Saisei-hen bring GodMars, MX adds Kiral, and NEO three GoShogun lines.
 
@@ -116,7 +117,7 @@ python3 voice_iso/make_voice_pack.py "Super Robot Taisen Impact (Japan, Asia).is
 
 Several discs make one package. When more than one disc has a line, the exact line wins over a near one, then the disc given first. All seventeen take a few minutes.
 
-The result is `out/srw64.battle-voices-disc-1.1.0.srw64mod` (about 170 MB for all seventeen). Install it from the game's MOD page; it needs MARCHWIND 64 0.5.2 or later.
+The result is `out/srw64.battle-voices-disc-1.1.1.srw64mod` (about 170 MB for all seventeen). Install it from the game's MOD page; it needs MARCHWIND 64 0.5.2 or later.
 
 Options:
 

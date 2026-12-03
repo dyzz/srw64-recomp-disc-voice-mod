@@ -9,7 +9,7 @@
  "audio": {
   "file": "SOUND/CCC.MSB",
   "format": "spu",
-  "rate": 22050,
+  "rate": 24000,
   "channels": 1,
   "index": {
    "file": "SOUND/CCC.MSH",
