@@ -16,8 +16,8 @@ This repository holds only the generator and the voice maps (which segment of wh
 
 | Game | Serial | Platform | Image | Lines |
 |---|---|---|---|---:|
-| Super Robot Taisen IMPACT | SLPS-25104 | PS2 | .iso | 4,615 |
-| Super Robot Taisen Alpha | SLPS-02636, SLPS-02528 (Limited Edition) | PS1 | .bin/.cue, .chd | 3,640 |
+| Super Robot Taisen IMPACT | SLPS-25104 | PS2 | .iso | 4,622 |
+| Super Robot Taisen Alpha | SLPS-02636, SLPS-02528 (Limited Edition) | PS1 | .bin/.cue, .chd | 3,638 |
 | Super Robot Taisen A PORTABLE | ULJS-00143 | PSP | .iso (plus ffmpeg) | 3,205 |
 | 3rd Super Robot Taisen Alpha | SLPS-25537 | PS2 | .iso | 2,592 |
 | Super Robot Taisen GC | DOL-GRWJ-JPN | GameCube | .iso, .gcm, .rvz | 2,592 |
@@ -26,7 +26,7 @@ This repository holds only the generator and the voice maps (which segment of wh
 | Super Robot Taisen F Kanketsu-hen | SLPS-01924 | PS1 | .bin/.cue, .chd | 2,381 |
 | Super Robot Taisen Complete Box (Disc 1) | SLPS-02070 | PS1 | .bin/.cue, .chd | 2,309 |
 | Super Robot Taisen MX | SLPS-25345 | PS2 | .iso | 2,097 |
-| Super Robot Taisen Alpha Gaiden (Rev 1) | SLPS-03148 | PS1 | .bin/.cue, .chd | 1,899 |
+| Super Robot Taisen Alpha Gaiden (Rev 1) | SLPS-03148 | PS1 | .bin/.cue, .chd | 1,891 |
 | Super Robot Taisen Z | SLPS-25887, SLPS-73270 (The Best) | PS2 | .iso | 1,742 |
 | Shin Super Robot Taisen | SLPS-00550 | PS1 | .bin/.cue, .chd | 1,466 |
 | 4th Super Robot Taisen S (Rev 1) | SLPS-00196 | PS1 | .bin/.cue, .chd | 896 |
@@ -86,10 +86,10 @@ To get the most lines from the fewest discs, look for them in this order:
 
 | Order | Disc | New lines | Total |
 |---:|---|---:|---:|
-| 1 | IMPACT | 4,675 | 4,675 |
-| 2 | A PORTABLE | 1,244 | 5,919 |
-| 3 | GC | 734 | 6,653 |
-| 4 | Alpha | 512 | 7,165 |
+| 1 | IMPACT | 4,682 | 4,682 |
+| 2 | A PORTABLE | 1,244 | 5,926 |
+| 3 | GC | 734 | 6,660 |
+| 4 | Alpha | 505 | 7,165 |
 | 5 | Z | 298 | 7,463 |
 | 6 | F | 275 | 7,738 |
 | 7 | Shin | 225 | 7,963 |
@@ -117,7 +117,7 @@ python3 voice_iso/make_voice_pack.py "Super Robot Taisen Impact (Japan, Asia).is
 
 Several discs make one package. When more than one disc has a line, the exact line wins over a near one, then the disc given first. All seventeen take a few minutes.
 
-The result is `out/srw64.battle-voices-disc-1.1.2.srw64mod` (about 170 MB for all seventeen). Install it from the game's MOD page; it needs MARCHWIND 64 0.5.2 or later.
+The result is `out/srw64.battle-voices-disc-1.1.3.srw64mod` (about 170 MB for all seventeen). Install it from the game's MOD page; it needs MARCHWIND 64 0.5.2 or later.
 
 Options:
 
